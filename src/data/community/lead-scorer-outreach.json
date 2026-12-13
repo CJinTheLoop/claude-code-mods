@@ -6,7 +6,8 @@
   "summary": "Connects Claude Code to Lead Scorer for market monitoring, LinkedIn scheduling, prospect qualification and tracking opportunities through close.",
   "description": [
     "The plugin bundles 32 skills with a connection to the hosted Lead Scorer MCP server. Claude Code opens the OAuth sign-in flow in the browser so the user can authorize access to their Lead Scorer workspace.",
-    "Monitor posts and comments on LinkedIn, X and Reddit, draft replies, schedule approved LinkedIn posts, qualify prospects against product criteria and track sales opportunities through closing. Drafts are prepared for review in Lead Scorer."
+    "Monitor posts and comments on LinkedIn, X and Reddit, draft replies, schedule approved LinkedIn posts, qualify prospects against product criteria and track sales opportunities through closing. Drafts are prepared for review in Lead Scorer.",
+    "With a connected mailbox, Lead Scorer can send outreach emails after you review and activate the campaign in the app. It can publish scheduled posts from your connected LinkedIn account after you approve them in Lead Scorer."
   ],
   "publisher": {
     "name": "NYMPHAR.AI",
@@ -20,7 +21,7 @@
     "/plugin marketplace add nymphar-ai/lead-scorer-plugin",
     "/plugin install lead-scorer-outreach@lead-scorer"
   ],
-  "notice": "Uses the hosted Lead Scorer service and requires an authorized Lead Scorer account. Some enrichment tools consume credits.",
+  "notice": "Uses the hosted Lead Scorer service and requires an authorized Lead Scorer account. Some features require a paid subscription, and some enrichment tools use credits that users can top up.",
   "details": [
     {
       "label": "Plugin id",
