@@ -1,0 +1,131 @@
+{
+  "slug": "afar",
+  "name": "Afar",
+  "kind": "mod",
+  "categories": [
+    "workflow",
+    "integration"
+  ],
+  "summary": "Claude Code sessions on your phone or in any browser, Claude in the Chrome you are signed in to, and your own accounts kept apart.",
+  "description": [
+    "Afar puts your Claude Code sessions on your phone or in any browser. You watch a session live, approve or refuse a command, answer a question, send prompts, photos and files, and start new sessions. It works with sessions in a terminal, in Claude Desktop and on a server over SSH. A phone is paired by QR code and a 6-digit code typed on the computer, with no Claude login on the phone.",
+    "Claude can also work in the Chrome profile you pick, already signed in to your sites, in a tab group of its own. The Afar Browser Link extension talks only to Claude Code on the same computer. It is not in the Chrome Web Store yet, so you load it by hand once.",
+    "Several of your own Claude Code accounts, such as work and personal, stay apart on one computer. Each has its own profile folder and signs in with Claude Code's own /login. You can open a project under either account and copy or move a conversation to the other.",
+    "Messages between the computer and the phone are end-to-end encrypted and go through a relay. The relay can run on your own computer, on your own Cloudflare account, in Docker or on your own server. A shared relay for a quick try is marked experimental. It is a community project, not made or endorsed by Anthropic."
+  ],
+  "publisher": {
+    "name": "nk-batman21",
+    "url": "https://github.com/nk-batman21",
+    "kind": "community"
+  },
+  "repositoryUrl": "https://github.com/nk-batman21/afar/tree/main/plugin",
+  "license": "MIT",
+  "availability": "installable",
+  "installCommands": [
+    "/plugin marketplace add nk-batman21/afar",
+    "/plugin install afar@afar"
+  ],
+  "notice": "Needs Claude Code 2.1.287 or later; Chrome control needs 2.1.328 or later. On first use it downloads a helper program from its own GitHub release and checks it against a SHA-256 pinned in the plugin.",
+  "details": [
+    {
+      "label": "Version",
+      "value": "0.1.1",
+      "isCommand": false
+    },
+    {
+      "label": "Plugin id",
+      "value": "afar",
+      "isCommand": false
+    }
+  ],
+  "guide": [
+    {
+      "title": "What it does",
+      "paragraphs": [
+        "Type /afar to open a pane with four tabs: Pair, Devices, Setup and Accounts. The phone then lists the computer's sessions, streams each one live and shows a waiting command with the same choices as the terminal.",
+        "Ask Claude to use your Chrome in plain words, for example to check a page you have open. Claude works in its own tab group, and a Stop button on the page ends it."
+      ],
+      "commands": []
+    },
+    {
+      "title": "Set up",
+      "paragraphs": [
+        "Add the marketplace and install the plugin, then open a new session and type /afar. Choose how the phone reaches the computer, scan the QR code and type the 6 digits from the phone. Afar then asks whether to keep the computer reachable when Claude Code is closed.",
+        "For Chrome, ask Claude to connect your Chrome, or type /afar chrome connect, and follow the steps it shows to load the extension."
+      ],
+      "commands": [
+        "/plugin marketplace add nk-batman21/afar",
+        "/plugin install afar@afar"
+      ]
+    },
+    {
+      "title": "Commands",
+      "paragraphs": [
+        "/afar opens the pane. /afar status shows what is set up and connected. /afar keep-on and /afar keep-off control whether the computer stays reachable with every Claude Code window closed. /afar account lists your accounts, and /afar account add followed by a label adds one. /afar chrome connect sets up Chrome."
+      ],
+      "commands": []
+    },
+    {
+      "title": "Download the source",
+      "paragraphs": [
+        "Clone the repository and load the plugin folder. The shipped bundle is built from plugin/src, and the project's CI fails when the two differ."
+      ],
+      "commands": [
+        "git clone https://github.com/nk-batman21/afar",
+        "claude --plugin-dir afar/plugin"
+      ]
+    }
+  ],
+  "hooks": [
+    "session.start",
+    "session.end",
+    "session.append",
+    "session.compact",
+    "turn.start",
+    "turn.step",
+    "turn.complete",
+    "tool.call",
+    "agent.spawn",
+    "prompt.submit",
+    "prompt.edit",
+    "command.run",
+    "ui.render"
+  ],
+  "tags": [
+    "remote-control",
+    "phone",
+    "mobile",
+    "browser-automation",
+    "chrome",
+    "multiple-accounts",
+    "self-hosted",
+    "end-to-end-encryption",
+    "pane",
+    "function-hooks"
+  ],
+  "links": [
+    {
+      "label": "README",
+      "url": "https://github.com/nk-batman21/afar/blob/main/README.md"
+    },
+    {
+      "label": "Getting started",
+      "url": "https://github.com/nk-batman21/afar/blob/main/docs/getting-started.md"
+    },
+    {
+      "label": "Privacy and security",
+      "url": "https://github.com/nk-batman21/afar/blob/main/docs/privacy-security.md"
+    },
+    {
+      "label": "Several accounts",
+      "url": "https://github.com/nk-batman21/afar/blob/main/docs/accounts.md"
+    }
+  ],
+  "stars": null,
+  "isFeatured": false,
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-13",
+    "sourceUrl": "https://github.com/nk-batman21/afar"
+  }
+}
