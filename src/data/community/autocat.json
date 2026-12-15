@@ -1,0 +1,52 @@
+{
+  "slug": "autocat",
+  "name": "AutoCat",
+  "kind": "mcp-server",
+  "categories": ["integration"],
+  "summary": "Read-only Solana token data for agents: price, liquidity, holders, authorities, LP lock, RugCheck score and 50 decoded Solana errors.",
+  "description": [
+    "AutoCat gives an agent the numbers it needs before a Solana trade: price, market cap, FDV, liquidity, 24h volume, holders, mint and freeze authority, LP locked, top holder, the Token-2022 transfer fee, and the RugCheck score with its open risk flags.",
+    "It also returns the 176 free tools on autocatsol.com by suite or query, and decodes 50 common Solana errors (slippage 6001, blockhash not found, Anchor 2002, rent, compute budget, Token-2022, RPC 403/429/504 and more) with what each one means and how to fix it.",
+    "It is a local stdio server with no dependencies, no API key and no wallet; it is read-only and cannot sign, send or move anything. It is a community listing, not made or endorsed by Anthropic."
+  ],
+  "publisher": {
+    "name": "AutoCat",
+    "url": "https://github.com/ij8055563-wq",
+    "kind": "community"
+  },
+  "repositoryUrl": "https://github.com/ij8055563-wq/Autocat-mec",
+  "license": "MIT",
+  "availability": "source-only",
+  "installCommands": [],
+  "notice": null,
+  "details": [
+    { "label": "Transport", "value": "Local, stdio", "isCommand": false },
+    { "label": "Tools", "value": "scan_solana_token, get_autocat_tools_info, check_solana_error_hint", "isCommand": false }
+  ],
+  "guide": [
+    {
+      "title": "Set up",
+      "paragraphs": [
+        "Add it as a local stdio server: run claude mcp add with the name autocat and the command npx with the argument -y github:ij8055563-wq/Autocat-mec. Node 18.17 or newer is required (Deno 2 and Bun also work). The repository README has the same block for Claude Desktop, Cursor, Windsurf and VS Code, plus a Deno one-liner that runs the server from GitHub with no install step."
+      ],
+      "commands": []
+    },
+    {
+      "title": "Download the source",
+      "paragraphs": ["The repository holds the server source, its .mcp.json and the offline test suite."],
+      "commands": ["git clone https://github.com/ij8055563-wq/Autocat-mec"]
+    }
+  ],
+  "hooks": [],
+  "tags": ["mcp", "solana", "crypto", "token-security", "read-only"],
+  "links": [
+    { "label": "README", "url": "https://github.com/ij8055563-wq/Autocat-mec/blob/main/README.md" }
+  ],
+  "stars": null,
+  "isFeatured": false,
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-12-16",
+    "sourceUrl": "https://github.com/ij8055563-wq/Autocat-mec"
+  }
+}
