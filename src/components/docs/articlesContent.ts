@@ -53,6 +53,7 @@ const V2_1_340_SLUG = "claude-code-2-1-340-mv-prompts-skill-limit";
 const V2_1_341_SLUG = "claude-code-2-1-341-sandbox-logins-pretooluse";
 const V2_1_345_SLUG = "claude-code-2-1-345-hook-model-auto-mode";
 const V2_1_346_SLUG = "claude-code-2-1-346-sandbox-bwrap-hook-scripts";
+const V2_1_347_SLUG = "claude-code-2-1-347-rm-guard-xargs-tls";
 
 const CODE_MODE: Article = {
   slug: CODE_MODE_SLUG,
@@ -1569,5 +1570,69 @@ const V2_1_346: Article = {
   ],
 };
 
+const V2_1_347: Article = {
+  slug: V2_1_347_SLUG,
+  title: "v2.1.347: rm guard, xargs rules, TLS",
+  description:
+    "Claude Code v2.1.347 (December 14, 2026): a guard against rm on system folders, breaking xargs, TLS and CLAUDE_CONFIG_DIR changes, and /eval-builder.",
+  headline: "Claude Code v2.1.347: rm is refused on your home folder, Bash allow rules stop covering xargs, and CLAUDE_CONFIG_DIR changes what loads",
+  publishedAt: "2026-12-15",
+  updatedAt: "2026-12-15",
+  checkedAgainstVersion: "2.1.347",
+  relatedSlugs: [V2_1_346_SLUG, V2_1_345_SLUG],
+  sections: [
+    {
+      id: "breaking",
+      title: "Breaking changes to check",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "The v2.1.347 changelog (December 14, 2026) marks several changes as breaking. When `CLAUDE_CONFIG_DIR` is set, instructions in `~/.claude` stop loading; to keep them, add `@~/.claude/CLAUDE.md` to the new folder's `CLAUDE.md` and link its `rules` to `~/.claude/rules`.",
+        },
+        {
+          kind: "list",
+          items: [
+            "Bash allow rules such as `Bash(rm *)` and `Bash(sed *)` no longer cover those commands when `xargs` runs them. They now ask, or are refused in `claude -p`.",
+            "TLS refuses trusted root and intermediate certificates that are not marked as certificate authorities, or are limited to another use. Reissue them and remove old copies.",
+            "Agent SDK apps and Claude Code GitHub Actions: read-only Bash commands that use shell syntax, such as `$` or brackets, now need the app's permission or a `Bash` allow rule.",
+            "Self-hosted runner: sessions with `--nested-model-access` and server-managed settings refuse an older Claude Code started inside them.",
+          ],
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.permissionModes],
+    },
+    {
+      id: "rm-check",
+      title: "A check on rm",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Per the changelog, on macOS, Linux and WSL Claude Code now refuses `rm` on your home folder, the whole disk or a top-level system folder, even inside a script. It does not apply on self-hosted runners or with a temporary config folder, and Bazel 8 or earlier may need `--action_env=PATH=<your PATH>` and `--host_action_env=PATH=<your PATH>`.",
+        },
+        {
+          kind: "paragraph",
+          text: "The changelog also adds a prompt that offers to allow an action auto mode blocked, shown when Claude stops without it. In the terminal, `ctrl+x y` always allows it and `ctrl+x o` allows it once. See [Configure auto mode](https://code.claude.com/docs/en/auto-mode-config).",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.autoModeConfig],
+    },
+    {
+      id: "code-review-skills-mods",
+      title: "Code review, skills and mods",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "`/eval-builder` (beta on paid plans) tests `/code-review` against your past pull requests, to see whether a `REVIEW.md` change helps. `/code-review` with no target now reviews only the current branch of a Graphite or git-town stack; for everything, use `/code-review origin/main...HEAD plus uncommitted changes`. It also labels security and `REVIEW.md` findings, and the \"Important\" label is removed because any unlabeled finding is important.",
+        },
+        {
+          kind: "paragraph",
+          text: "Skills from MCP servers (beta) now work on Bedrock, Vertex, Foundry and other clouds, but not in `claude -p`, if an admin sets `disableDirectMcpSkills` to `false`. In skills and commands, `$N` written after one or two capitals, such as `ID$1`, now stays as written; use `$ARGUMENTS[1]` instead. For mods, routine lines such as loads and reloads stay out of the transcript, and failures still show. The 2.1.347 entry lists no new mod API or hook event.",
+        },
+      ],
+      sources: [SOURCES.changelog, SOURCES.codeReviewLocal, SOURCES.skills, SOURCES.modsOverview],
+    },
+  ],
+};
+
 /** Every article, in no particular order: pages sort them with `sortArticlesByNewest`. */
-export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346];
+export const ARTICLES: readonly Article[] = [CODE_MODE, THEMES, BLOCKING_HOOKS, EASEL, CLAUDE_SHIP, MARKETPLACE_AUTOUPDATE, SKILL_SHELL_HOOK, MCP_SKILLS, V2_1_333_MODS, V2_1_334, V2_1_335, V2_1_336, V2_1_337, V2_1_339, V2_1_340, V2_1_341, V2_1_345, V2_1_346, V2_1_347];
